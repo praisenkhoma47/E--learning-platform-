@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub – E-Learning Platform</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- 🔒 SECURE LOGIN OVERLAY PAGE -->
+    <div id="login-overlay" style="position:fixed; inset:0; background:var(--bg); z-index:100; display:flex; align-items:center; justify-content:center;">
+        <div class="content-box" style="width:360px; text-align:center;">
+            <h1 style="color:var(--accent); margin-bottom:10px;">LearnHub Login</h1>
+            <p style="color:var(--muted); font-size:14px; margin-bottom:20px;">Enter your credentials to access the platform</p>
+            
+            <!-- Student ID Input Box -->
+            <input type="text" id="login-input" placeholder="Student ID (e.g., GROUP10)" style="width:100%; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:6px; color:var(--text); margin-bottom:12px; outline:none; text-align:center; font-size:15px;">
+            
+            <!-- Password Input Box -->
+            <input type="password" id="password-input" placeholder="Password" style="width:100%; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:6px; color:var(--text); margin-bottom:16px; outline:none; text-align:center; font-size:15px;">
+            
+            <button class="btn" onclick="handleLogin()" style="width:100%; padding:12px; font-weight:700;">Sign In</button>
+            <p id="login-error" style="color:var(--red); font-size:13px; margin-top:12px; display:none;">Invalid credentials. Please try again.</p>
+        </div>
+    </div>
+
+    <!-- 📊 SIDEBAR NAVIGATION PANEL -->
+    <div class="sidebar">
+        <div class="logo">LearnHub</div>
+        <div class="nav-item active" onclick="switchTab('dashboard')">📊 Dashboard</div>
+        <div class="nav-item" onclick="switchTab('materials')">📄 Course Notes</div>
+        <div class="nav-item" onclick="switchTab('quizzes')">❓ Quizzes</div>
+        <div class="nav-item" onclick="switchTab('attendance')">⏱️ Attendance</div>
+        <!-- FIXED: Added the discussion forum trigger link button row -->
+        <div class="nav-item" onclick="switchTab('forum')">💬 Discussion Forum</div>
+        
+        <!-- 👤 STUDENT PROFILE BADGE CARD -->
+        <div class="sidebar-bottom" style="margin-top:auto;">
+            <div class="user-card" style="display:flex; align-items:center; gap:10px; padding:10px; background:var(--card); border:1px solid var(--border); border-radius:6px;">
+                <div class="avatar" style="width:34px; height:34px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; color:white;">?</div>
+                <div>
+                    <div style="font-size:13px; font-weight:700; color:var(--text);">Loading...</div>
+                    <div style="font-size:11px; color:var(--muted);">Student</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DISPLAY VIEWPORT CONTAINER -->
+    <div class="main">
+        <h1 id="view-title">Dashboard</h1>
+        <div class="content-box" id="data-view-panel">
+            <p style="color:var(--muted);">Welcome back! Use the sidebar menu to navigate across your microservice modules.</p>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
